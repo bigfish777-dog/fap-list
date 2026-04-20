@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --paper: #fcf4c9;
+  --paper-dark: #f5e9a8;
+  --ink: #1a1a0e;
+  --ink-light: #4a4a3a;
+  --margin: #e05c5c;
+  --rule: #d4c88a;
+  --rule-faint: #e8dfa3;
+  --graph: #c5d8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  min-height: 100vh;
+}
+
+h1, h2, h3, .headline {
+  font-family: 'Fraunces', serif;
+}
+
+code, pre, .mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Legal pad ruled lines */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--rule) 31px,
+    var(--rule) 32px
+  );
+  background-size: 100% 32px;
+}
+
+/* Margin line */
+.margined {
+  position: relative;
+}
+.margined::before {
+  content: '';
+  position: absolute;
+  left: 56px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--margin);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Graph paper for prompt expander */
+.graph-paper {
+  background-image:
+    linear-gradient(var(--graph) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graph) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Status indicators */
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Ink spread animation for done */
+@keyframes inkSpread {
+  0% { clip-path: circle(0% at 50% 50%); opacity: 0.6; }
+  100% { clip-path: circle(150% at 50% 50%); opacity: 1; }
+}
+
+.ink-spread {
+  animation: inkSpread 0.4s ease-out forwards;
+}
+
+/* Strikethrough animation for abandoned */
+@keyframes strikethrough {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.strike-line {
+  position: relative;
+}
+.strike-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 2px;
+  background: var(--ink);
+  animation: strikethrough 0.3s ease-out forwards;
+}
+
+/* Load stagger animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stagger-item {
+  animation: fadeInUp 0.3s ease-out both;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--rule-faint);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 3px;
+}
